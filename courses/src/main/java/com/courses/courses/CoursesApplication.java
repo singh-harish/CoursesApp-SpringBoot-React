@@ -10,3 +10,4 @@ public class CoursesApplication {
 		SpringApplication.run(CoursesApplication.class, args);
 	}
 }
+  
