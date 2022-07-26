@@ -1,7 +1,23 @@
+import axios from "axios";
 import React from "react";
 import { Button, Card, CardBody, CardTitle, CardSubtitle, Container} from "reactstrap";
+import base_url from "../api/bootapi";
+import { toast } from "react-toastify";
 
-function Course({ course }) {
+function Course({ course, update }) {
+
+    function deleteCourse(id) {
+        axios.delete(`${base_url}/courses/${id}`).then(
+            (response)=>{
+                toast.success("Course Deleted");
+                update(id);
+            },
+            (error)=>{
+                toast.error("Course NOT Deleted");
+            }
+        )
+    }
+
     return (
         <Card className="text-center" >
             {/* <img alt="fetching" src="https://picsum.photos/300/200"/> */}
@@ -14,7 +30,11 @@ function Course({ course }) {
                 </CardSubtitle>
                 <Container className="text-center">
                     <Button color="warning">Update</Button>
-                    <Button color="danger">Delete</Button>
+                    <Button color="danger"
+                        onClick={()=>{
+                            deleteCourse(course.id);
+                        }}>Delete
+                    </Button>
                 </Container>
             </CardBody>
         </Card>
