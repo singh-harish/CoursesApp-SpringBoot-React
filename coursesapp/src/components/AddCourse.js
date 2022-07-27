@@ -21,6 +21,7 @@ function AddCourse() {
         axios.post(`${base_url}/courses`, data).then(
             (response)=>{
                 toast.success("Course Added Successfully");
+                setCourse({id:"", title:"", desc:""});
             },
             (error)=>{
                 toast.error("Something Went Wrong");

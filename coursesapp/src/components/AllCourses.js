@@ -16,11 +16,11 @@ function AllCourses() {
     function getAllCoursesFromServer(){
         axios.get(`${base_url}/courses`).then(
             (response) => {
-                toast.success("Courses loaded");
+                toast.success("Courses Loaded");
                 setCourses(response.data);
             },
             (error) => {
-                toast.error("Courses loading failed");
+                toast.error("Courses Loading Failed");
             }
         );
     };

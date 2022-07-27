@@ -3,6 +3,7 @@ import React from "react";
 import { Button, Card, CardBody, CardTitle, CardSubtitle, Container} from "reactstrap";
 import base_url from "../api/bootapi";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 function Course({ course, update }) {
 
@@ -29,7 +30,9 @@ function Course({ course, update }) {
                     { course.desc }
                 </CardSubtitle>
                 <Container className="text-center">
-                    <Button color="warning">Update</Button>
+                    <Link tag="a" to={`/update-course/${course.id}`} action>
+                        <Button color="warning" id={course.id}>Update</Button>
+                    </Link>
                     <Button color="danger"
                         onClick={()=>{
                             deleteCourse(course.id);
